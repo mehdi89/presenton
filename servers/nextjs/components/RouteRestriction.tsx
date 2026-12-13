@@ -1,8 +1,7 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import { useState, useEffect } from 'react'
-import { APP_CONFIG } from '@/config/app.config'
+import { useIsRestrictedDomain } from '@/hooks/useRestrictedDomain'
 import NotFound from '@/app/not-found'
 
 interface RouteRestrictionProps {
@@ -11,13 +10,7 @@ interface RouteRestrictionProps {
 
 export default function RouteRestriction({ children }: RouteRestrictionProps) {
   const pathname = usePathname()
-  const [isRestricted, setIsRestricted] = useState<boolean | null>(null)
-
-  useEffect(() => {
-    // Check if the current domain should be restricted
-    const hostname = window.location.hostname
-    setIsRestricted(hostname === APP_CONFIG.RESTRICTED_DOMAIN)
-  }, [])
+  const isRestricted = useIsRestrictedDomain()
 
   // During SSR or initial render, show children to avoid flash
   if (isRestricted === null) {
