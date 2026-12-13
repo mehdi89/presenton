@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import NotFoundHomepageButton from "@/components/NotFoundHomepageButton";
 
 export const metadata: Metadata = {
   title: "Page not found | TubeOnAI",
@@ -34,11 +35,7 @@ export default function NotFound() {
         </p>
 
         <div className="mb-8 flex flex-col justify-center gap-3 sm:flex-row sm:space-x-4">
-          <Link href="/dashboard" className="inline-flex sm:flex-1 sm:justify-center">
-            <Button className="w-full rounded-md bg-indigo-600 px-6 py-2 text-white hover:bg-indigo-700 sm:w-auto">
-              Go to Homepage
-            </Button>
-          </Link>
+          <NotFoundHomepageButton />
           <Link href="/" className="inline-flex sm:flex-1 sm:justify-center">
             <Button className="w-full rounded-md bg-gray-600 px-6 py-2 text-white hover:bg-gray-700 sm:w-auto">
               Back to start

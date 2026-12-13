@@ -6,6 +6,8 @@ import CreateCustomTemplate from "./CreateCustomTemplate";
 import Link from "next/link";
 import { trackEvent, MixpanelEvent } from "@/utils/mixpanel";
 import { ensureTailwindBrowserScript } from "@/lib/tailwind-browser";
+import { useIsRestrictedDomain } from "@/hooks/useRestrictedDomain";
+import { shouldShowCustomTemplateEntry } from "@/lib/restricted-domain";
 import { useTemplateSummaries, TemplateTab } from "../../../hooks/useTemplateSummaries";
 import {
   ProcessingTemplateListCard,
@@ -18,6 +20,8 @@ import {
 const LayoutPreview = () => {
   const [tab, setTab] = useState<TemplateTab>("default");
   const router = useRouter();
+  const isRestricted = useIsRestrictedDomain();
+  const showCustomTemplateEntry = shouldShowCustomTemplateEntry(isRestricted);
   const {
     defaultTemplates,
     customTemplates,
@@ -66,21 +70,23 @@ const LayoutPreview = () => {
             Templates
           </h3>
           <div className="flex gap-2.5 max-sm:w-full max-md:justify-center max-sm:flex-wrap">
-            <Link
-              href="/custom-template"
-              onClick={() => trackEvent(MixpanelEvent.Templates_New_Template_Clicked)}
-              className="inline-flex items-center font-syne font-semibold gap-2 rounded-xl px-4 py-2.5 text-black text-sm shadow-sm hover:shadow-md"
-              aria-label="Create new template"
-              style={{
-                borderRadius: "48px",
-                background:
-                  "linear-gradient(270deg, #D5CAFC 2.4%, #E3D2EB 27.88%, #F4DCD3 69.23%, #FDE4C2 100%)",
-              }}
-            >
-              <span className="hidden md:inline">New Template</span>
-              <span className="md:hidden">New</span>
-              <ChevronRight className="w-4 h-4" />
-            </Link>
+            {showCustomTemplateEntry && (
+              <Link
+                href="/custom-template"
+                onClick={() => trackEvent(MixpanelEvent.Templates_New_Template_Clicked)}
+                className="inline-flex items-center font-syne font-semibold gap-2 rounded-xl px-4 py-2.5 text-black text-sm shadow-sm hover:shadow-md"
+                aria-label="Create new template"
+                style={{
+                  borderRadius: "48px",
+                  background:
+                    "linear-gradient(270deg, #D5CAFC 2.4%, #E3D2EB 27.88%, #F4DCD3 69.23%, #FDE4C2 100%)",
+                }}
+              >
+                <span className="hidden md:inline">New Template</span>
+                <span className="md:hidden">New</span>
+                <ChevronRight className="w-4 h-4" />
+              </Link>
+            )}
           </div>
         </div>
       </div>
